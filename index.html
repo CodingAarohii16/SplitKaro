@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Apply saved theme immediately to prevent flash of wrong color scheme
+    try {
+      const savedScheme = localStorage.getItem("splitkaro-color-scheme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch {
+      // Ignore storage access errors in restricted environments
+    }
+  </script>
+  <title>SplitKaro — Split Bills, Not Friendships</title>
+  <meta name="description" content="SplitKaro is a modern bill splitter with equal & unequal splitting, GST & tip calculation, and instant expense summaries.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#calculator" class="skip-link">Skip to bill calculator</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="SplitKaro home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </span>
+        <span class="brand-name">SplitKaro</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#calculator" class="nav-link">Calculator</a>
+        <a href="#summary-section" class="nav-link">Summary</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color theme" aria-pressed="false">
+          <span class="icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </span>
+          <span class="icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </span>
+          <span class="theme-label">Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero / Homepage Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            Effortless Group Expense Splitter
+          </p>
+          <h1 id="hero-title" class="hero-title">
+            Split bills, <span class="gradient-text">not friendships.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Dinner dates, weekend getaways, or chai runs — calculate equal or custom shares with GST and tips in seconds. No sign-ups, zero math headaches.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#calculator" class="btn btn-primary btn-lg">
+              Start Splitting Now
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <button type="button" id="try-sample-btn" class="btn btn-secondary btn-lg">
+              Try Sample Dinner
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-preview" aria-label="Sample bill split preview">
+          <div class="preview-card">
+            <div class="preview-header">
+              <div>
+                <span class="preview-eyebrow">Weekend Dinner</span>
+                <h2 class="preview-amount">₹2,460.00</h2>
+              </div>
+              <span class="preview-pill">3 Friends • GST + Tip</span>
+            </div>
+            <ul class="preview-list">
+              <li>
+                <span class="mini-avatar" aria-hidden="true">A</span>
+                <span class="mini-name">Aarohi</span>
+                <span class="mini-share">₹820.00</span>
+              </li>
+              <li>
+                <span class="mini-avatar" aria-hidden="true">R</span>
+                <span class="mini-name">Rohan</span>
+                <span class="mini-share">₹820.00</span>
+              </li>
+              <li>
+                <span class="mini-avatar" aria-hidden="true">M</span>
+                <span class="mini-name">Meera</span>
+                <span class="mini-share">₹820.00</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Highlights Strip -->
+    <section id="features" class="features-strip" aria-label="Key features">
+      <div class="container features-grid">
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </span>
+          <h2>Dynamic Friends</h2>
+          <p>Add friends by name, edit anytime, or remove participants on the fly.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20V10M18 20V4M6 20v-4"/>
+            </svg>
+          </span>
+          <h2>Equal &amp; Unequal</h2>
+          <p>Divide evenly with one click or assign custom amounts per person.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/>
+              <path d="M8 7h8M8 11h8M8 15h5"/>
+            </svg>
+          </span>
+          <h2>GST &amp; Tip Ready</h2>
+          <p>Toggle GST percentage and tip amount to see the true grand total.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Main Workspace: Calculator + Expense Summary -->
+    <section id="calculator" class="workspace" aria-labelledby="calc-heading">
+      <div class="container workspace-grid">
+
+        <!-- Left Column: Bill Calculator Form -->
+        <div class="panel calculator-panel">
+          <div class="panel-header">
+            <div>
+              <h2 id="calc-heading" class="panel-title">Bill Calculator</h2>
+              <p class="panel-subtitle">Enter the bill details, add your friends, and choose how to split.</p>
+            </div>
+            <button type="button" id="reset-btn" class="btn btn-ghost">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              Reset
+            </button>
+          </div>
+
+          <form id="split-form" novalidate aria-labelledby="calc-heading">
+            <!-- Bill Amount, Currency & People Count -->
+            <div class="form-row-3">
+              <div class="field">
+                <label for="currency-select">Currency</label>
+                <select id="currency-select" name="currency">
+                  <option value="₹" selected>₹ INR</option>
+                  <option value="$">$ USD</option>
+                  <option value="€">€ EUR</option>
+                  <option value="£">£ GBP</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="bill-amount">Total Bill Amount <span aria-hidden="true">*</span></label>
+                <div class="input-with-prefix">
+                  <span class="input-prefix" id="currency-prefix" aria-hidden="true">₹</span>
+                  <input
+                    type="number"
+                    id="bill-amount"
+                    name="billAmount"
+                    min="0.01"
+                    step="0.01"
+                    inputmode="decimal"
+                    placeholder="0.00"
+                    required
+                    data-error="bill-error"
+                  >
+                </div>
+                <div id="bill-error" class="error-msg">
+                  <span role="img" aria-label="Error">⚠</span> Enter a valid bill amount greater than 0.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="people-count">People <span aria-hidden="true">*</span></label>
+                <input
+                  type="number"
+                  id="people-count"
+                  name="peopleCount"
+                  min="1"
+                  max="50"
+                  step="1"
+                  inputmode="numeric"
+                  value="2"
+                  required
+                  data-error="people-error"
+                >
+                <div id="people-error" class="error-msg">
+                  <span role="img" aria-label="Error">⚠</span> Enter between 1 and 50 people.
+                </div>
+              </div>
+            </div>
+
+            <!-- Optional Tax (GST) and Tip -->
+            <div class="extras-box">
+              <div class="extras-toggle-row">
+                <label class="checkbox-label" for="include-tax-tip">
+                  <input type="checkbox" id="include-tax-tip" name="includeTaxTip">
+                  <span>Include GST &amp; Tip</span>
+                </label>
+                <span class="live-total-pill" id="live-grand-total" aria-live="polite">Grand Total: ₹0.00</span>
+              </div>
+
+              <div id="tax-tip-fields" class="tax-tip-fields" hidden>
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="gst-percent">GST (%)</label>
+                    <input
+                      type="number"
+                      id="gst-percent"
+                      name="gstPercent"
+                      min="0"
+                      max="100"
+                      step="0.1"
+                      inputmode="decimal"
+                      value="5"
+                      data-error="gst-error"
+                    >
+                    <div class="preset-chips" role="group" aria-label="GST percentage presets">
+                      <button type="button" class="chip" data-target="gst" data-value="0">0%</button>
+                      <button type="button" class="chip" data-target="gst" data-value="5">5%</button>
+                      <button type="button" class="chip" data-target="gst" data-value="12">12%</button>
+                      <button type="button" class="chip" data-target="gst" data-value="18">18%</button>
+                    </div>
+                    <div id="gst-error" class="error-msg">
+                      <span role="img" aria-label="Error">⚠</span> GST must be between 0% and 100%.
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="tip-percent">Tip (%)</label>
+                    <input
+                      type="number"
+                      id="tip-percent"
+                      name="tipPercent"
+                      min="0"
+                      max="100"
+                      step="0.1"
+                      inputmode="decimal"
+                      value="10"
+                      data-error="tip-error"
+                    >
+                    <div class="preset-chips" role="group" aria-label="Tip percentage presets">
+                      <button type="button" class="chip" data-target="tip" data-value="0">0%</button>
+                      <button type="button" class="chip" data-target="tip" data-value="5">5%</button>
+                      <button type="button" class="chip" data-target="tip" data-value="10">10%</button>
+                      <button type="button" class="chip" data-target="tip" data-value="15">15%</button>
+                    </div>
+                    <div id="tip-error" class="error-msg">
+                      <span role="img" aria-label="Error">⚠</span> Tip must be between 0% and 100%.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Split Mode Selection -->
+            <fieldset class="split-mode-fieldset">
+              <legend>Split Method</legend>
+              <div class="segmented-control">
+                <label class="segment-option">
+                  <input type="radio" name="splitMode" value="equal" checked>
+                  <span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 9h14M5 15h14"/>
+                    </svg>
+                    Equal Split
+                  </span>
+                </label>
+                <label class="segment-option">
+                  <input type="radio" name="splitMode" value="unequal">
+                  <span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 20V10M18 20V4M6 20v-4"/>
+                    </svg>
+                    Unequal Split
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Add Friends & Participants List -->
+            <div class="friends-section">
+              <div class="friends-header">
+                <label for="friend-name-input" class="section-label">Participants</label>
+                <span class="participant-count-badge" id="participant-count-badge">2 friends</span>
+              </div>
+
+              <div class="add-friend-row">
+                <input
+                  type="text"
+                  id="friend-name-input"
+                  name="friendName"
+                  maxlength="40"
+                  placeholder="Enter a friend's name (e.g., Priya)"
+                  aria-describedby="add-friend-error"
+                >
+                <button type="button" id="add-friend-btn" class="btn btn-secondary">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14"/>
+                  </svg>
+                  Add Friend
+                </button>
+              </div>
+              <div id="add-friend-error" class="error-msg" aria-live="polite"></div>
+
+              <!-- Unequal Split Helper Bar -->
+              <div id="unequal-helper-bar" class="unequal-helper-bar" hidden>
+                <div class="unequal-status" id="unequal-status">
+                  Assigned: ₹0.00 / ₹0.00
+                </div>
+                <button type="button" id="split-evenly-fill-btn" class="btn btn-sm btn-ghost">
+                  Fill Evenly
+                </button>
+              </div>
+
+              <ul id="participants-list" class="participants-list" aria-label="Participant list"></ul>
+              <div id="unequal-error" class="error-msg" aria-live="polite"></div>
+            </div>
+
+            <button type="submit" id="calculate-btn" class="btn btn-primary btn-block btn-lg">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="2" width="16" height="20" rx="2"/>
+                <path d="M8 6h8M8 10h2M12 10h4M8 14h2M12 14h4M8 18h2M12 18h4"/>
+              </svg>
+              Calculate Split
+            </button>
+          </form>
+        </div>
+
+        <!-- Right Column: Expense Summary -->
+        <div id="summary-section" class="panel summary-panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Expense Summary</h2>
+              <p class="panel-subtitle">See the full breakdown and what everyone owes.</p>
+            </div>
+            <button type="button" id="copy-summary-btn" class="btn btn-ghost" hidden>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              Copy
+            </button>
+          </div>
+
+          <!-- Friendly Success Banner -->
+          <div id="feedback-banner" class="feedback-banner" role="status" aria-live="polite" hidden></div>
+
+          <!-- Empty State (shown before first calculation or after reset) -->
+          <div id="summary-empty" class="summary-empty">
+            <div class="empty-illustration" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/>
+                <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/>
+                <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>
+              </svg>
+            </div>
+            <h3>Ready when you are!</h3>
+            <p>Enter your bill amount, add your friends, and click <strong>Calculate Split</strong> to view each person's share.</p>
+          </div>
+
+          <!-- Summary Results -->
+          <div id="summary-results" class="summary-results" hidden>
+            <div class="totals-overview-card">
+              <div class="overview-top">
+                <div>
+                  <span class="overview-label">Grand Total</span>
+                  <p class="overview-grand-total" id="summary-grand-total">₹0.00</p>
+                </div>
+                <span class="mode-badge" id="summary-mode-badge">Equal Split</span>
+              </div>
+
+              <dl class="breakdown-list">
+                <div class="breakdown-item">
+                  <dt>Base Bill</dt>
+                  <dd id="summary-base-bill">₹0.00</dd>
+                </div>
+                <div class="breakdown-item">
+                  <dt id="summary-gst-label">GST (0%)</dt>
+                  <dd id="summary-gst-amount">₹0.00</dd>
+                </div>
+                <div class="breakdown-item">
+                  <dt id="summary-tip-label">Tip (0%)</dt>
+                  <dd id="summary-tip-amount">₹0.00</dd>
+                </div>
+              </dl>
+            </div>
+
+            <h3 class="shares-heading">Individual Contributions</h3>
+            <div id="shares-grid" class="shares-grid"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>SplitKaro</strong> — Built with HTML, CSS &amp; Vanilla JavaScript.</p>
+      <p class="footer-note">Split smart, settle fast.</p>
+    </div>
+  </footer>
+
+  <!-- Screen-reader live region for dynamic validation feedback -->
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
